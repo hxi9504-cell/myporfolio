@@ -1,0 +1,414 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>联系我 - 黄熙</title>
+
+    <!-- Material Design CSS -->
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/materialize/1.0.0/css/materialize.min.css" rel="stylesheet" />
+    <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet" />
+
+    <!-- Google Fonts -->
+    <link
+        href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@300;400;500;700&family=Noto+Serif+SC:wght@400;500;700&display=swap"
+        rel="stylesheet" />
+
+    <!-- Anime.js -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/animejs/3.2.1/anime.min.js"></script>
+
+    <style>
+        :root {
+            --primary-color: #1976d2;
+            --secondary-color: #00bcd4;
+            --accent-color: #ff9800;
+            --background-color: #fafafa;
+            --surface-color: #ffffff;
+            --text-primary: #212121;
+            --text-secondary: #757575;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: "Noto Sans SC", sans-serif;
+            background-color: var(--background-color);
+            color: var(--text-primary);
+            padding-bottom: 80px;
+        }
+
+        .header-section {
+            background: linear-gradient(135deg,
+                    var(--primary-color) 0%,
+                    var(--secondary-color) 100%);
+            color: white;
+            padding: 4rem 0 2rem;
+            text-align: center;
+        }
+
+        .header-title {
+            font-family: "Noto Serif SC", serif;
+            font-size: 3rem;
+            font-weight: 700;
+            margin-bottom: 1rem;
+        }
+
+        .header-subtitle {
+            font-size: 1.2rem;
+            opacity: 0.9;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 2rem;
+        }
+
+        .contact-section {
+            padding: 4rem 0;
+        }
+
+        .contact-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4rem;
+            align-items: stretch;
+            /* ✅ 保证左右两列等高 */
+        }
+
+        /* 左侧联系方式 */
+        .contact-info {
+            background: var(--surface-color);
+            border-radius: 12px;
+            padding: 3rem;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+            display: flex;
+            flex-direction: column;
+            justify-content: flex-start;
+        }
+
+        /* 右侧机器人 */
+        .contact-robot {
+            background: var(--surface-color);
+            border-radius: 12px;
+            padding: 3rem;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+
+        .spline-container {
+            width: 100%;
+            flex: 1;
+            border-radius: 12px;
+            overflow: hidden;
+            height: 100%;
+        }
+
+        .contact-title,
+        .form-title {
+            font-size: 2rem;
+            font-weight: 600;
+            margin-bottom: 2rem;
+            color: var(--primary-color);
+            text-align: center;
+        }
+
+        .contact-item {
+            display: flex;
+            align-items: center;
+            margin-bottom: 2rem;
+            padding: 1.5rem;
+            background: rgba(25, 118, 210, 0.05);
+            border-radius: 12px;
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+
+        .contact-item:hover {
+            background: rgba(25, 118, 210, 0.1);
+            transform: translateY(-2px);
+        }
+
+        .contact-icon {
+            font-size: 2rem;
+            color: var(--primary-color);
+            margin-right: 1.5rem;
+            width: 60px;
+            height: 60px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: white;
+            border-radius: 50%;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+        }
+
+        .contact-details h4 {
+            font-size: 1.2rem;
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+            color: var(--text-primary);
+        }
+
+        .contact-details p {
+            color: var(--text-secondary);
+            margin: 0;
+        }
+
+        .copy-btn {
+            background: var(--primary-color);
+            color: white;
+            border: none;
+            padding: 0.5rem 1rem;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            margin-top: 0.5rem;
+        }
+
+        .copy-btn:hover {
+            background: var(--secondary-color);
+        }
+
+        .robot-hint {
+            margin-top: 1rem;
+            color: var(--text-secondary);
+            font-size: 1rem;
+            text-align: center;
+        }
+
+        .social-links {
+            display: flex;
+            justify-content: center;
+            gap: 1.5rem;
+            margin-top: 3rem;
+            padding-top: 3rem;
+            border-top: 1px solid #e0e0e0;
+        }
+
+        .social-link {
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            background: var(--primary-color);
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-decoration: none;
+            transition: all 0.3s ease;
+            font-size: 1.5rem;
+        }
+
+        .social-link:hover {
+            background: var(--secondary-color);
+            transform: translateY(-3px);
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+        }
+
+        .navbar {
+            background: var(--surface-color);
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            z-index: 1000;
+        }
+
+        .nav-wrapper {
+            display: flex;
+            justify-content: center;
+            padding: 0 2rem;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+        }
+
+        .nav-links a {
+            color: var(--text-primary);
+            text-decoration: none;
+            padding: 1rem 1.5rem;
+            transition: all 0.3s ease;
+            border-radius: 25px;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .nav-links a:hover {
+            background: var(--primary-color);
+            color: white;
+            transform: translateY(-2px);
+        }
+
+        .nav-links a.active {
+            background: var(--primary-color);
+            color: white;
+        }
+
+        @media (max-width: 768px) {
+            .contact-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .contact-info,
+            .contact-robot {
+                padding: 2rem;
+                height: auto;
+            }
+        }
+
+        .fade-in {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.8s ease;
+        }
+
+        .fade-in.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    </style>
+</head>
+
+<body>
+    <!-- Header -->
+    <section class="header-section">
+        <div class="container">
+            <h1 class="header-title">联系我</h1>
+            <p class="header-subtitle">让我们一起创造精彩的项目</p>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section class="contact-section">
+        <div class="container">
+            <div class="contact-grid">
+                <!-- Left: Contact Info -->
+                <div class="contact-info fade-in">
+                    <h2 class="contact-title">联系方式</h2>
+
+                    <div class="contact-item" onclick="copyToClipboard('1037216064@qq.com')">
+                        <div class="contact-icon">
+                            <i class="material-icons">email</i>
+                        </div>
+                        <div class="contact-details">
+                            <h4>邮箱</h4>
+                            <p>1037216064@qq.com</p>
+                            <button class="copy-btn">点击复制</button>
+                        </div>
+                    </div>
+
+                    <div class="contact-item" onclick="copyToClipboard('+86 136-2024-3682')">
+                        <div class="contact-icon">
+                            <i class="material-icons">phone</i>
+                        </div>
+                        <div class="contact-details">
+                            <h4>电话</h4>
+                            <p>+86 136-2024-3682</p>
+                            <button class="copy-btn">点击复制</button>
+                        </div>
+                    </div>
+
+                    <div class="contact-item" onclick="window.open('https://space.bilibili.com/1747725843', '_blank')">
+                        <div class="contact-icon">
+                            <i class="material-icons">person</i>
+                        </div>
+                        <div class="contact-details">
+                            <h4>Bilibili</h4>
+                            <p>我的B站主页</p>
+                            <button class="copy-btn">点击访问</button>
+                        </div>
+                    </div>
+
+                    <div class="contact-item" onclick="window.open('https://github.com', '_blank')">
+                        <div class="contact-icon">
+                            <i class="material-icons">code</i>
+                        </div>
+                        <div class="contact-details">
+                            <h4>GitHub</h4>
+                            <p>开源项目主页</p>
+                            <button class="copy-btn">点击访问</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Right: Spline Robot -->
+                <div class="contact-robot fade-in">
+                    <h2 class="form-title">我的AI助手</h2>
+                    <div class="spline-container">
+                        <iframe src="https://my.spline.design/r4xbot-I2gnURuZ1gFFPwXt2jNCMRmz/" frameborder="0"
+                            width="100%" height="100%" allowfullscreen></iframe>
+                    </div>
+                    <p class="robot-hint">🤖 你好！这是我的虚拟AI机器人，欢迎与你互动。</p>
+                </div>
+            </div>
+
+            <!-- Bottom Social Links -->
+            <div class="social-links fade-in">
+                <a href="mailto:1037216064@qq.com" class="social-link" title="邮箱">
+                    <i class="material-icons">email</i>
+                </a>
+                <a href="https://linkedin.com" target="_blank" class="social-link" title="LinkedIn">
+                    <i class="material-icons">person</i>
+                </a>
+                <a href="https://github.com" target="_blank" class="social-link" title="GitHub">
+                    <i class="material-icons">code</i>
+                </a>
+                <a href="tel:+8613620243682" class="social-link" title="电话">
+                    <i class="material-icons">phone</i>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Navbar -->
+    <nav class="navbar">
+        <div class="nav-wrapper">
+            <div class="nav-links">
+                <a href="index.html">
+                    <i class="material-icons">home</i> 首页
+                </a>
+                <a href="portfolio.html">
+                    <i class="material-icons">work</i> 作品
+                </a>
+                <a href="contact.html" class="active">
+                    <i class="material-icons">mail</i> 联系
+                </a>
+            </div>
+        </div>
+    </nav>
+
+    <script>
+        function copyToClipboard(text) {
+            navigator.clipboard.writeText(text).then(() => {
+                alert("已复制到剪贴板：" + text);
+            });
+        }
+
+        // 淡入动画
+        const observer = new IntersectionObserver(
+            (entries) => {
+                entries.forEach((entry) => {
+                    if (entry.isIntersecting) entry.target.classList.add("visible");
+                });
+            },
+            { threshold: 0.1 }
+        );
+
+        document.querySelectorAll(".fade-in").forEach((el) => observer.observe(el));
+    </script>
+</body>
+
+</html>

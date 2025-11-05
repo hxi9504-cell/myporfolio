@@ -1,0 +1,1125 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>作品集 - 黄熙</title>
+
+    <!-- Material Design CSS -->
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/materialize/1.0.0/css/materialize.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
+
+    <!-- Google Fonts -->
+    <link
+        href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@300;400;500;700&family=Noto+Serif+SC:wght@400;500;700&display=swap"
+        rel="stylesheet">
+
+    <!-- Core Libraries -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/animejs/3.2.1/anime.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@splidejs/splide@4.1.4/dist/js/splide.min.js"></script>
+    <link href="https://cdn.jsdelivr.net/npm/@splidejs/splide@4.1.4/dist/css/splide.min.css" rel="stylesheet">
+
+    <style>
+        .tanChiShe {
+            display: flex;
+            justify-content: center;
+            /* 水平居中 */
+            align-items: center;
+            /* 垂直居中 */
+            /* 你可以根据需要调整高度 */
+            background: transparent;
+            margin: 2rem 0;
+        }
+/* 
+        .tanChiShe img {
+            width: 1000px;
+            height: auto;
+        } */
+
+        :root {
+            --primary-color: #1976D2;
+            --secondary-color: #00BCD4;
+            --accent-color: #FF9800;
+            --background-color: #FAFAFA;
+            --surface-color: #FFFFFF;
+            --text-primary: #212121;
+            --text-secondary: #757575;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Noto Sans SC', sans-serif;
+            background-color: var(--background-color);
+            color: var(--text-primary);
+            padding-bottom: 80px;
+            opacity: 0;
+        }
+
+        .header-section {
+            background: linear-gradient(135deg, var(--primary-color) 0%, var(--secondary-color) 100%);
+            color: white;
+            padding: 4rem 0 2rem;
+            text-align: center;
+        }
+
+        .header-title {
+            font-family: 'Noto Serif SC', serif;
+            font-size: 3rem;
+            font-weight: 700;
+            margin-bottom: 1rem;
+        }
+
+        .header-subtitle {
+            font-size: 1.2rem;
+            opacity: 0.9;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 2rem;
+        }
+
+        /* About Section Styles */
+        .about-section {
+            padding: 4rem 0;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .interactive-bg {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+        }
+
+        .floating-particles {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+        }
+
+        .particle {
+            position: absolute;
+            background: var(--primary-color);
+            border-radius: 50%;
+            opacity: 0.1;
+        }
+
+        .snake-light {
+            position: absolute;
+            width: 300px;
+            height: 300px;
+            border-radius: 50%;
+            background: radial-gradient(circle, rgba(0, 188, 212, 0.2) 0%, rgba(0, 188, 212, 0) 70%);
+            filter: blur(20px);
+            animation: float 15s infinite ease-in-out;
+        }
+
+        @keyframes float {
+
+            0%,
+            100% {
+                transform: translate(0, 0) scale(1);
+            }
+
+            33% {
+                transform: translate(30px, -30px) scale(1.1);
+            }
+
+            66% {
+                transform: translate(-20px, 20px) scale(0.9);
+            }
+        }
+
+        .about-content {
+            text-align: center;
+            max-width: 900px;
+            margin: 0 auto;
+        }
+
+        .about-title {
+            font-size: 2.5rem;
+            font-weight: 700;
+            margin-bottom: 2rem;
+            color: var(--primary-color);
+            font-family: 'Noto Serif SC', serif;
+        }
+
+        .tools-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            margin-top: 3rem;
+        }
+
+        .tool-category {
+            background: var(--surface-color);
+            border-radius: 12px;
+            padding: 2rem;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+            transition: all 0.3s ease;
+        }
+
+        .tool-category:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 30px rgba(0, 0, 0, 0.15);
+        }
+
+        .tool-category-title {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.5rem;
+            font-size: 1.3rem;
+            font-weight: 600;
+            margin-bottom: 1.5rem;
+            color: var(--primary-color);
+        }
+
+        .tool-list {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.8rem;
+            justify-content: center;
+        }
+
+        .tool-tag {
+            background: rgba(25, 118, 210, 0.1);
+            color: var(--primary-color);
+            padding: 0.5rem 1rem;
+            border-radius: 20px;
+            font-size: 0.9rem;
+            font-weight: 500;
+            transition: all 0.3s ease;
+        }
+
+        .tool-tag:hover {
+            background: var(--primary-color);
+            color: white;
+            transform: translateY(-2px);
+        }
+
+        .filter-section {
+            background: var(--surface-color);
+            padding: 2rem;
+            border-radius: 12px;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+            margin-bottom: 3rem;
+        }
+
+        .filter-title {
+            font-size: 1.3rem;
+            font-weight: 600;
+            margin-bottom: 1.5rem;
+            color: var(--primary-color);
+            text-align: center;
+        }
+
+        .filter-buttons {
+            display: flex;
+            justify-content: center;
+            gap: 1rem;
+            flex-wrap: wrap;
+        }
+
+        .filter-btn {
+            background: transparent;
+            border: 2px solid var(--primary-color);
+            color: var(--primary-color);
+            padding: 0.8rem 1.5rem;
+            border-radius: 25px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-weight: 500;
+        }
+
+        .filter-btn:hover,
+        .filter-btn.active {
+            background: var(--primary-color);
+            color: white;
+            transform: translateY(-2px);
+        }
+
+        .portfolio-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+            gap: 2rem;
+            margin-bottom: 3rem;
+        }
+
+        .portfolio-item {
+            background: var(--surface-color);
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+            transition: all 0.3s ease;
+            opacity: 1;
+            transform: scale(1);
+        }
+
+        .portfolio-item:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 30px rgba(0, 0, 0, 0.15);
+        }
+
+        .portfolio-item.hidden {
+            opacity: 0;
+            transform: scale(0.8);
+            pointer-events: none;
+        }
+
+        .portfolio-image {
+            width: 100%;
+            height: 250px;
+            object-fit: cover;
+            transition: transform 0.3s ease;
+        }
+
+        .portfolio-item:hover .portfolio-image {
+            transform: scale(1.05);
+        }
+
+        .portfolio-content {
+            padding: 1.5rem;
+        }
+
+        .portfolio-title {
+            font-size: 1.3rem;
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+            color: var(--primary-color);
+        }
+
+        .portfolio-category {
+            display: inline-block;
+            background: var(--accent-color);
+            color: white;
+            padding: 0.3rem 0.8rem;
+            border-radius: 15px;
+            font-size: 0.8rem;
+            margin-bottom: 1rem;
+        }
+
+        .portfolio-description {
+            color: var(--text-secondary);
+            margin-bottom: 1.5rem;
+            line-height: 1.6;
+        }
+
+        .portfolio-actions {
+            display: flex;
+            gap: 1rem;
+        }
+
+        .portfolio-btn {
+            background: var(--primary-color);
+            color: white;
+            border: none;
+            padding: 0.8rem 1.5rem;
+            border-radius: 20px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            font-size: 0.9rem;
+        }
+
+        .portfolio-btn:hover {
+            background: var(--secondary-color);
+            transform: translateY(-2px);
+        }
+
+        .portfolio-btn.secondary {
+            background: transparent;
+            border: 2px solid var(--primary-color);
+            color: var(--primary-color);
+        }
+
+        .portfolio-btn.secondary:hover {
+            background: var(--primary-color);
+            color: white;
+        }
+
+        .empty-state {
+            text-align: center;
+            padding: 4rem 2rem;
+            color: var(--text-secondary);
+        }
+
+        .empty-icon {
+            font-size: 4rem;
+            margin-bottom: 1rem;
+            opacity: 0.5;
+        }
+
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.8);
+            z-index: 10000;
+            align-items: center;
+            justify-content: center;
+            padding: 2rem;
+        }
+
+        .modal.active {
+            display: flex;
+        }
+
+        .modal-content {
+            background: var(--surface-color);
+            border-radius: 12px;
+            max-width: 800px;
+            max-height: 90vh;
+            overflow-y: auto;
+            position: relative;
+        }
+
+        .modal-close {
+            position: absolute;
+            top: 1rem;
+            right: 1rem;
+            background: rgba(0, 0, 0, 0.5);
+            color: white;
+            border: none;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.2rem;
+            transition: background 0.3s ease;
+        }
+
+        .modal-close:hover {
+            background: rgba(0, 0, 0, 0.7);
+        }
+
+        .modal-image {
+            width: 100%;
+            height: auto;
+            border-radius: 12px 12px 0 0;
+        }
+
+        .modal-body {
+            padding: 2rem;
+        }
+
+        .modal-title {
+            font-size: 1.8rem;
+            font-weight: 600;
+            margin-bottom: 1rem;
+            color: var(--primary-color);
+        }
+
+        .modal-description {
+            color: var(--text-secondary);
+            line-height: 1.8;
+            margin-bottom: 2rem;
+        }
+
+        .navbar {
+            background: var(--surface-color);
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            z-index: 1000;
+        }
+
+        .nav-wrapper {
+            display: flex;
+            justify-content: center;
+            padding: 0 2rem;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+        }
+
+        .nav-links a {
+            color: var(--text-primary);
+            text-decoration: none;
+            padding: 1rem 1.5rem;
+            transition: all 0.3s ease;
+            border-radius: 25px;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .nav-links a:hover {
+            background: var(--primary-color);
+            color: white;
+            transform: translateY(-2px);
+        }
+
+        .nav-links a.active {
+            background: var(--primary-color);
+            color: white;
+        }
+
+        @media (max-width: 768px) {
+            .header-title {
+                font-size: 2rem;
+            }
+
+            .portfolio-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .filter-buttons {
+                gap: 0.5rem;
+            }
+
+            .filter-btn {
+                padding: 0.6rem 1rem;
+                font-size: 0.9rem;
+            }
+
+            .nav-links {
+                gap: 1rem;
+            }
+
+            .nav-links a {
+                padding: 0.8rem 1rem;
+                font-size: 0.9rem;
+            }
+        }
+
+        .fade-in {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.8s ease;
+        }
+
+        .fade-in.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    </style>
+</head>
+
+<body>
+    <!-- Header Section -->
+    <section class="header-section">
+        <div class="container">
+            <h1 class="header-title">作品集</h1>
+            <p class="header-subtitle">展示我的创意与技术成果</p>
+        </div>
+    </section>
+    <div class="tanChiShe">
+        <img id="tanChiShe" src="./static/svg/snake-Light.svg" alt="">
+    </div>
+
+
+    <!-- About Section - 黄熙作品介绍 -->
+    <section class="about-section">
+        <div class="interactive-bg">
+            <div class="floating-particles" id="particles"></div>
+            <div class="snake-light" id="snakeLight"></div>
+        </div>
+
+        <div class="container">
+            <div class="about-content fade-in">
+                <h2 class="about-title">黄熙的创作工具箱</h2>
+                <p style="text-align: center; color: var(--text-secondary); font-size: 1.1rem; margin-bottom: 2rem;">
+                    探索我的数字创作世界，从3D建模到AI艺术创作，每一个工具都是我表达创意的画笔
+                </p>
+
+                <div class="tools-grid">
+                    <!-- 建模工具 -->
+                    <div class="tool-category">
+                        <h3 class="tool-category-title">
+                            <i class="material-icons">view_in_ar</i>
+                            建模工具
+                        </h3>
+                        <div class="tool-list">
+                            <span class="tool-tag">Blender</span>
+                            <span class="tool-tag">UE5</span>
+                            <span class="tool-tag">3ds Max</span>
+                            <span class="tool-tag">Maya</span>
+                            <span class="tool-tag">ZBrush</span>
+                        </div>
+                    </div>
+
+                    <!-- 后期工具 -->
+                    <div class="tool-category">
+                        <h3 class="tool-category-title">
+                            <i class="material-icons">video_settings</i>
+                            后期工具
+                        </h3>
+                        <div class="tool-list">
+                            <span class="tool-tag">Photoshop</span>
+                            <span class="tool-tag">Lightroom</span>
+                            <span class="tool-tag">剪映</span>
+                            <span class="tool-tag">达芬奇</span>
+                            <span class="tool-tag">After Effects</span>
+                            <span class="tool-tag">Premiere Pro</span>
+                        </div>
+                    </div>
+
+                    <!-- AIGC工具 -->
+                    <div class="tool-category">
+                        <h3 class="tool-category-title">
+                            <i class="material-icons">psychology</i>
+                            AIGC工具
+                        </h3>
+                        <div class="tool-list">
+                            <span class="tool-tag">Midjourney</span>
+                            <span class="tool-tag">NanoBanana</span>
+                            <span class="tool-tag">ComfyUI</span>
+                            <span class="tool-tag">可灵</span>
+                            <span class="tool-tag">即梦</span>
+                            <span class="tool-tag">Veo3</span>
+                            <span class="tool-tag">海螺</span>
+                        </div>
+                    </div>
+                    <!-- 
+                    开发工具
+                    <div class="tool-category">
+                        <h3 class="tool-category-title">
+                            <i class="material-icons">code</i>
+                            开发工具
+                        </h3>
+                        <div class="tool-list">
+                            <span class="tool-tag">Arduino</span>
+                            <span class="tool-tag">ESP32-S3</span>
+                            <span class="tool-tag">UniApp</span>
+                            <span class="tool-tag">Python</span>
+                            <span class="tool-tag">JavaScript</span>
+                        </div>
+                    </div>
+                </div> -->
+
+                    <div style="margin-top: 3rem; text-align: center;">
+                        <p style="color: var(--text-secondary); font-style: italic; font-size: 1rem;">
+                            "技术不是限制，而是无限可能的开始。每一个工具都是我探索创意边界的伙伴。"
+                        </p>
+                    </div>
+                </div>
+            </div>
+    </section>
+
+    <!-- Filter Section -->
+    <section class="filter-section">
+        <div class="container">
+            <h3 class="filter-title">作品分类</h3>
+            <div class="filter-buttons">
+                <button class="filter-btn active" data-filter="all">全部</button>
+                <button class="filter-btn" data-filter="video">Blender作品</button>
+                <button class="filter-btn" data-filter="image">图像设计</button>
+                <button class="filter-btn" data-filter="ai">AIGC作品</button>
+                <button class="filter-btn" data-filter="interactive">交互项目</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Portfolio Grid -->
+    <section class="container">
+        <div class="portfolio-grid" id="portfolioGrid">
+            <!-- 预设作品项目 -->
+            <div class="portfolio-item fade-in" data-category="video">
+                <img src="./resources/project/no5.gif" alt="《NO.5 Garage》" class="portfolio-image">
+                <div class="portfolio-content">
+                    <span class="portfolio-category">3D建模</span>
+                    <h3 class="portfolio-title">外包作品《NO.5 Garage》</h3>
+                    <p class="portfolio-description">
+                        Blender+UE5制作赛车竞速短片，用于工作室游戏宣发，从0建模到后期处理，制作时长5周，最终进入待选名单
+                    </p>
+                    <div class="portfolio-actions">
+                        <!-- <button class="portfolio-btn" onclick="openModal('网易乡村振兴宣传片', 'video', './resources/project-video-1.jpg')">
+                            <i class="material-icons">visibility</i>
+                            查看详情
+                        </button> -->
+                        <a href="#" class="portfolio-btn secondary" onclick="playVideo('./resources/project/no5.mp4')">
+                            <i class="material-icons">play_circle_filled</i>
+                            观看视频
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="portfolio-item fade-in" data-category="video">
+                <img src="./resources/project/yinqin.gif" alt="引擎之心赛车短片" class="portfolio-image">
+                <div class="portfolio-content">
+                    <span class="portfolio-category">3D建模</span>
+                    <h3 class="portfolio-title">《引擎之心》赛车短片</h3>
+                    <p class="portfolio-description">
+                        独立负责Blender建模→UE4实时渲染→达芬奇调色，2分钟极速短片，
+                        从14万件作品中脱颖而出，获得国赛二等奖。
+                    </p>
+                    <div class="portfolio-actions">
+                        <!-- <button class="portfolio-btn" onclick="openModal('引擎之心赛车短片', '3d', './resources/project-3d-1.jpg')">
+                            <i class="material-icons">visibility</i>
+                            查看详情
+                        </button> -->
+
+                        <a href="#" class="portfolio-btn secondary" onclick="playVideo('./resources/project/yinqi.mp4')">
+                            <i class="material-icons">play_circle_filled</i>
+                            观看视频
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="portfolio-item fade-in" data-category="interactive">
+                <img src="./resources/project/jiqi.gif" alt="智能家居对话机器人" class="portfolio-image">
+                <div class="portfolio-content">
+                    <span class="portfolio-category">交互项目</span>
+                    <h3 class="portfolio-title">智能家居&对话机器人</h3>
+                    <p class="portfolio-description">
+                        ESP32-S3 + Arduino实现局域网灯光/温湿度远程控制，
+                        UniApp跨平台控制界面，支持微信小程序一键配网。
+                    </p>
+                    <div class="portfolio-actions">
+                        <!-- <button class="portfolio-btn" onclick="openModal('智能家居对话机器人', 'interactive', './resources/project-aigc-1.jpg')">
+                            <i class="material-icons">visibility</i>
+                            查看详情
+                        </button> -->
+                        <a href="#" class="portfolio-btn secondary" target="_blank">
+                            <i class="material-icons">code</i>
+                            GitHub
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="portfolio-item fade-in" data-category="ai">
+                <img src="./resources/project/ji.gif" alt="AIGC艺术创作" class="portfolio-image">
+                <div class="portfolio-content">
+                    <span class="portfolio-category">AIGC作品</span>
+                    <h3 class="portfolio-title">AIGC短片《祭·继》</h3>
+                    <p class="portfolio-description">
+                        以我国东北地区萨满文化为灵感，使用MJ、ComfyUI等AI工具进行绘图，并且使用可灵，即梦，Veo3以及海螺创作的艺术作品。
+
+                    </p>
+                    <div class="portfolio-actions">
+                        <!-- <button class="portfolio-btn" onclick="openModal('AIGC艺术作品集', 'ai', './resources/project-aigc-1.jpg')">
+                            <i class="material-icons">visibility</i>
+                            查看详情
+                        </button> -->
+                        <a href="project1.html" class="portfolio-btn secondary">
+                            <i class="material-icons">visibility</i>
+                            查看详细
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="portfolio-item fade-in" data-category="ai">
+                <img src="./resources/project/bieji.gif" alt="AIGC短片《别姬》" class="portfolio-image">
+                <div class="portfolio-content">
+                    <span class="portfolio-category">AIGC作品</span>
+                    <h3 class="portfolio-title">AIGC短片《别姬》</h3>
+                    <p class="portfolio-description">
+                        主要使用mj+可灵进行制作。联系古今的《霸王别姬》写给中国传统艺术的情书与挽歌，探讨在时光长河中，何为永恒，何为别离。
+                    </p>
+                    <div class="portfolio-actions">
+                        <!-- <button class="portfolio-btn" onclick="openModal('视觉设计作品集', 'image', './resources/hero-bg.jpg')">
+                            <i class="material-icons">visibility</i>
+                            查看详情
+                        </button> -->
+                        <a href="project2.html" class="portfolio-btn secondary">
+                            <i class="material-icons">visibility</i>
+                            查看详细
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="portfolio-item fade-in" data-category="ai">
+                <img src="./resources/project/mulan.gif" alt="AIGC短片" class="portfolio-image">
+                <div class="portfolio-content">
+                    <span class="portfolio-category">AIGC作品</span>
+                    <h3 class="portfolio-title">AIGC短片《逢春》</h3>
+                    <p class="portfolio-description">
+                        使用mj+海螺进行制作，灵感来源于《花木兰》，并非一部传统的战争史诗，而是一部深入人物内心废墟的情绪考古
+                    </p>
+                    <div class="portfolio-actions">
+                        <!-- <button class="portfolio-btn" onclick="openModal('教育教学视频系列', 'video', './resources/project-video-1.jpg')">
+                            <i class="material-icons">visibility</i>
+                            查看详情
+                        </button> -->
+                        <a href="project3.html" class="portfolio-btn secondary">
+                            <i class="material-icons">visibility</i>
+                            查看详细
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Empty State -->
+        <div class="empty-state" id="emptyState" style="display: none;">
+            <i class="material-icons empty-icon">work_outline</i>
+            <h3>暂无相关作品</h3>
+            <p>尝试选择其他分类</p>
+        </div>
+    </section>
+
+    <!-- Modal -->
+    <div class="modal" id="portfolioModal">
+        <div class="modal-content">
+            <button class="modal-close" onclick="closeModal()">
+                <i class="material-icons">close</i>
+            </button>
+            <img id="modalImage" src="" alt="" class="modal-image">
+            <div class="modal-body">
+                <h2 class="modal-title" id="modalTitle"></h2>
+                <p class="modal-description" id="modalDescription"></p>
+                <div class="portfolio-actions">
+                    <a href="#" class="portfolio-btn" target="_blank">
+                        <i class="material-icons">open_in_new</i>
+                        查看原始作品
+                    </a>
+                    <button class="portfolio-btn secondary" onclick="closeModal()">
+                        <i class="material-icons">close</i>
+                        关闭
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="nav-wrapper">
+            <div class="nav-links">
+                <a href="index.html">
+                    <i class="material-icons">home</i>
+                    首页
+                </a>
+                <a href="portfolio.html" class="active">
+                    <i class="material-icons">work</i>
+                    作品
+                </a>
+                <a href="contact.html">
+                    <i class="material-icons">mail</i>
+                    联系
+                </a>
+            </div>
+        </div>
+    </nav>
+
+    <script>
+        // 获取作品网格
+        const portfolioGrid = document.getElementById('portfolioGrid');
+
+        // 筛选功能
+        const filterButtons = document.querySelectorAll('.filter-btn');
+        const portfolioItems = document.querySelectorAll('.portfolio-item');
+
+        filterButtons.forEach(button => {
+            button.addEventListener('click', () => {
+                // 更新按钮状态
+                filterButtons.forEach(btn => btn.classList.remove('active'));
+                button.classList.add('active');
+
+                const filter = button.getAttribute('data-filter');
+
+                // 筛选项目
+                portfolioItems.forEach(item => {
+                    const category = item.getAttribute('data-category');
+
+                    if (filter === 'all' || category === filter) {
+                        item.classList.remove('hidden');
+                        anime({
+                            targets: item,
+                            opacity: [0, 1],
+                            scale: [0.8, 1],
+                            duration: 300,
+                            easing: 'easeOutQuad'
+                        });
+                    } else {
+                        anime({
+                            targets: item,
+                            opacity: [1, 0],
+                            scale: [1, 0.8],
+                            duration: 300,
+                            easing: 'easeOutQuad',
+                            complete: () => {
+                                item.classList.add('hidden');
+                            }
+                        });
+                    }
+                });
+
+                // 检查空状态
+                setTimeout(checkEmptyState, 300);
+            });
+        });
+
+        // 检查是否显示空状态
+        function checkEmptyState() {
+            const visibleItems = document.querySelectorAll('.portfolio-item:not(.hidden)');
+            const emptyState = document.getElementById('emptyState');
+
+            if (visibleItems.length === 0) {
+                emptyState.style.display = 'block';
+            } else {
+                emptyState.style.display = 'none';
+            }
+        }
+
+        // 模态框功能
+        function openModal(title, category, imageSrc) {
+            const modal = document.getElementById('portfolioModal');
+            const modalTitle = document.getElementById('modalTitle');
+            const modalImage = document.getElementById('modalImage');
+            const modalDescription = document.getElementById('modalDescription');
+
+            modalTitle.textContent = title;
+            modalImage.src = imageSrc;
+            modalImage.alt = title;
+
+            // 根据分类设置不同的描述
+            const descriptions = {
+                '视频作品': '这是一个精心制作的视频作品，运用了专业的拍摄和后期制作技术，展现了高水平的视听表达能力。',
+                '3D建模': '这个3D建模作品展示了精湛的三维设计技能，从建模到渲染都体现了专业的技术水平。',
+                '交互项目': '这是一个创新的交互项目，结合了硬件和软件技术，提供了完整的用户体验解决方案。',
+                'AIGC作品': '这个AIGC作品展示了人工智能与创意设计的完美结合，体现了前沿技术的应用能力。',
+                '图像设计': '这个视觉设计作品展现了出色的设计感和创意思维，运用了专业的设计工具和技巧。'
+            };
+
+            modalDescription.textContent = descriptions[category] || '这是一个优秀的作品，展示了创作者的专业技能和创新能力。';
+
+            modal.classList.add('active');
+            document.body.style.overflow = 'hidden';
+
+            // 添加显示动画
+            anime({
+                targets: modal,
+                opacity: [0, 1],
+                duration: 300,
+                easing: 'easeOutQuad'
+            });
+
+            anime({
+                targets: modal.querySelector('.modal-content'),
+                scale: [0.8, 1],
+                duration: 300,
+                easing: 'easeOutQuad'
+            });
+        }
+
+        function closeModal() {
+            const modal = document.getElementById('portfolioModal');
+
+            anime({
+                targets: modal,
+                opacity: [1, 0],
+                duration: 300,
+                easing: 'easeOutQuad',
+                complete: () => {
+                    modal.classList.remove('active');
+                    document.body.style.overflow = 'auto';
+                }
+            });
+        }
+
+        // 点击模态框背景关闭
+        document.getElementById('portfolioModal').addEventListener('click', (e) => {
+            if (e.target.classList.contains('modal')) {
+                closeModal();
+            }
+        });
+
+        // 滚动动画
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.fade-in').forEach(el => {
+            observer.observe(el);
+        });
+
+        // 页面加载动画
+        window.addEventListener('load', () => {
+            anime({
+                targets: 'body',
+                opacity: [0, 1],
+                duration: 500,
+                easing: 'easeOutQuad'
+            });
+
+            // 创建动态粒子背景
+            createParticles();
+        });
+
+        // 创建粒子背景
+        function createParticles() {
+            const particlesContainer = document.getElementById('particles');
+            const particleCount = 30;
+
+            for (let i = 0; i < particleCount; i++) {
+                const particle = document.createElement('div');
+                particle.className = 'particle';
+
+                // 随机大小
+                const size = Math.random() * 15 + 5;
+                particle.style.width = `${size}px`;
+                particle.style.height = `${size}px`;
+
+                // 随机位置
+                const posX = Math.random() * 100;
+                const posY = Math.random() * 100;
+                particle.style.left = `${posX}%`;
+                particle.style.top = `${posY}%`;
+
+                // 随机透明度
+                particle.style.opacity = Math.random() * 0.2 + 0.05;
+
+                particlesContainer.appendChild(particle);
+
+                // 添加动画
+                anime({
+                    targets: particle,
+                    translateX: function () {
+                        return anime.random(-50, 50);
+                    },
+                    translateY: function () {
+                        return anime.random(-50, 50);
+                    },
+                    scale: function () {
+                        return anime.random(0.5, 1.5);
+                    },
+                    opacity: function () {
+                        return anime.random(0.05, 0.2);
+                    },
+                    duration: function () {
+                        return anime.random(15000, 25000);
+                    },
+                    loop: true,
+                    direction: 'alternate',
+                    easing: 'easeInOutQuad'
+                });
+            }
+
+            // 创建蛇形光效动画
+            const snakeLight = document.getElementById('snakeLight');
+            anime({
+                targets: snakeLight,
+                translateX: [
+                    { value: '30%', duration: 5000 },
+                    { value: '-30%', duration: 5000 },
+                    { value: '20%', duration: 5000 },
+                    { value: '-20%', duration: 5000 }
+                ],
+                translateY: [
+                    { value: '-30%', duration: 5000 },
+                    { value: '20%', duration: 5000 },
+                    { value: '-20%', duration: 5000 },
+                    { value: '30%', duration: 5000 }
+                ],
+                scale: [
+                    { value: 1.2, duration: 5000 },
+                    { value: 0.8, duration: 5000 },
+                    { value: 1.1, duration: 5000 },
+                    { value: 0.9, duration: 5000 }
+                ],
+                loop: true,
+                easing: 'easeInOutQuad'
+            });
+        }
+
+        // 播放视频功能
+        function playVideo(videoSrc) {
+            // 创建视频模态框
+            const videoModal = document.createElement('div');
+            videoModal.className = 'modal active';
+            videoModal.id = 'videoModal';
+            videoModal.style.cssText = 'position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.95); z-index: 10000; display: flex; align-items: center; justify-content: center;';
+            videoModal.innerHTML = `
+                <button id="videoCloseBtn" style="position: absolute; top: 20px; right: 20px; background: rgba(255,255,255,0.2); color: white; border: none; width: 50px; height: 50px; border-radius: 50%; cursor: pointer; display: flex; align-items: center; justify-content: center; font-size: 24px; z-index: 10001;">
+                    <i class="material-icons" style="font-size: 30px;">close</i>
+                </button>
+                <video id="portfolioVideo" controls autoplay style="width: 95%; height: 95%; max-width: none; max-height: none;">
+                    <source src="${videoSrc}" type="video/mp4">
+                    您的浏览器不支持视频播放。
+                </video>
+            `;
+
+            document.body.appendChild(videoModal);
+            document.body.style.overflow = 'hidden';
+
+            // 添加关闭按钮事件监听
+            document.getElementById('videoCloseBtn').addEventListener('click', closeVideoModal);
+
+            // 点击背景也可以关闭
+            videoModal.addEventListener('click', (e) => {
+                if (e.target === videoModal) {
+                    closeVideoModal();
+                }
+            });
+
+            // 添加动画效果
+            anime({
+                targets: videoModal,
+                opacity: [0, 1],
+                duration: 300,
+                easing: 'easeOutQuad'
+            });
+        }
+
+        // 关闭视频模态框
+        function closeVideoModal() {
+            const videoModal = document.getElementById('videoModal');
+            const video = document.getElementById('portfolioVideo');
+
+            // 先暂停视频
+            if (video) {
+                video.pause();
+            }
+
+            anime({
+                targets: videoModal,
+                opacity: [1, 0],
+                duration: 300,
+                easing: 'easeOutQuad',
+                complete: () => {
+                    // 移除事件监听器，避免内存泄漏
+                    const closeBtn = document.getElementById('videoCloseBtn');
+                    if (closeBtn) {
+                        closeBtn.removeEventListener('click', closeVideoModal);
+                    }
+
+                    // 移除模态框
+                    document.body.removeChild(videoModal);
+                    document.body.style.overflow = 'auto';
+                }
+            });
+        }
+    </script>
+</body>
+
+</html>

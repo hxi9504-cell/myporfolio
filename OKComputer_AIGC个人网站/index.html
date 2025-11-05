@@ -1,0 +1,768 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>黄熙 - 教育技术 × 数字媒体 × 智能硬件</title>
+
+    <!-- Material Design CSS -->
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/materialize/1.0.0/css/materialize.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
+
+    <!-- Google Fonts -->
+    <link
+        href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@300;400;500;700&family=Noto+Serif+SC:wght@400;500;700&display=swap"
+        rel="stylesheet">
+
+    <!-- Core Libraries -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/animejs/3.2.1/anime.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/echarts@5.4.3/dist/echarts.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/p5.js/1.7.0/p5.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@splidejs/splide@4.1.4/dist/js/splide.min.js"></script>
+    <link href="https://cdn.jsdelivr.net/npm/@splidejs/splide@4.1.4/dist/css/splide.min.css" rel="stylesheet">
+
+    <style>
+        :root {
+            --primary-color: #1976D2;
+            --secondary-color: #00BCD4;
+            --accent-color: #FF9800;
+            --background-color: #FAFAFA;
+            --surface-color: #FFFFFF;
+            --text-primary: #212121;
+            --text-secondary: #757575;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Noto Sans SC', sans-serif;
+            background-color: var(--background-color);
+            color: var(--text-primary);
+            overflow-x: hidden;
+        }
+
+        .hero-section {
+            min-height: 100vh;
+            background: linear-gradient(135deg, var(--primary-color) 0%, var(--secondary-color) 100%);
+            position: relative;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+        }
+
+        .hero-bg {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-image: url('./resources/hero-bg.jpg');
+            background-size: cover;
+            background-position: center;
+            opacity: 0.1;
+        }
+
+        .hero-content {
+            text-align: center;
+            color: white;
+            z-index: 2;
+            position: relative;
+        }
+
+        .avatar {
+            width: 200px;
+            height: 200px;
+            border-radius: 50%;
+            margin: 0 auto 2rem;
+            border: 4px solid rgba(255, 255, 255, 0.3);
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+            transition: transform 0.3s ease;
+        }
+
+        .avatar:hover {
+            transform: scale(1.05);
+        }
+
+        .hero-title {
+            font-family: 'Noto Serif SC', serif;
+            font-size: 3.5rem;
+            font-weight: 700;
+            margin-bottom: 1rem;
+            opacity: 0;
+            transform: translateY(30px);
+        }
+
+        .hero-subtitle {
+            font-size: 1.5rem;
+            font-weight: 300;
+            margin-bottom: 2rem;
+            opacity: 0;
+            transform: translateY(30px);
+        }
+
+        .hero-links {
+            display: flex;
+            justify-content: center;
+            gap: 1rem;
+            flex-wrap: wrap;
+            opacity: 0;
+            transform: translateY(30px);
+        }
+
+        .hero-links a {
+            color: white;
+            text-decoration: none;
+            padding: 0.8rem 1.5rem;
+            border: 2px solid rgba(255, 255, 255, 0.3);
+            border-radius: 25px;
+            transition: all 0.3s ease;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .hero-links a:hover {
+            background: rgba(255, 255, 255, 0.2);
+            border-color: rgba(255, 255, 255, 0.5);
+            transform: translateY(-2px);
+        }
+
+        .section {
+            padding: 5rem 0;
+            position: relative;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 2rem;
+        }
+
+        .section-title {
+            font-family: 'Noto Serif SC', serif;
+            font-size: 2.5rem;
+            text-align: center;
+            margin-bottom: 3rem;
+            color: var(--primary-color);
+        }
+
+        .card {
+            background: var(--surface-color);
+            border-radius: 12px;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+            padding: 2rem;
+            margin-bottom: 2rem;
+            transition: all 0.3s ease;
+            border: none;
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 30px rgba(0, 0, 0, 0.15);
+        }
+
+        .about-text {
+            font-size: 1.2rem;
+            line-height: 1.8;
+            text-align: center;
+            margin-bottom: 2rem;
+            color: var(--text-secondary);
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+
+        .stat-item {
+            text-align: center;
+            padding: 1.5rem;
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            color: white;
+            border-radius: 12px;
+            transition: transform 0.3s ease;
+        }
+
+        .stat-item:hover {
+            transform: scale(1.05);
+        }
+
+        .stat-number {
+            font-size: 2.5rem;
+            font-weight: 700;
+            display: block;
+        }
+
+        .stat-label {
+            font-size: 1rem;
+            opacity: 0.9;
+        }
+
+        .skills-section {
+            background: var(--surface-color);
+        }
+
+        .skills-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 3rem;
+            align-items: start;
+        }
+
+        .skill-category {
+            margin-bottom: 2rem;
+        }
+
+        .skill-category h4 {
+            color: var(--primary-color);
+            margin-bottom: 1rem;
+            font-size: 1.3rem;
+        }
+
+        .skill-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.8rem;
+        }
+
+        .skill-tag {
+            background: var(--primary-color);
+            color: white;
+            padding: 0.5rem 1rem;
+            border-radius: 20px;
+            font-size: 0.9rem;
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+
+        .skill-tag:hover {
+            background: var(--secondary-color);
+            transform: translateY(-2px);
+        }
+
+        .aigc-skills {
+            background: linear-gradient(135deg, #FF9800, #FFC107);
+            color: white;
+            padding: 1.5rem;
+            border-radius: 12px;
+            margin-top: 2rem;
+        }
+
+        .aigc-skills h4 {
+            margin-bottom: 1rem;
+            font-size: 1.3rem;
+        }
+
+        .aigc-tools {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.8rem;
+        }
+
+        .aigc-tool {
+            background: rgba(255, 255, 255, 0.2);
+            padding: 0.5rem 1rem;
+            border-radius: 20px;
+            font-size: 0.9rem;
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+
+        .aigc-tool:hover {
+            background: rgba(255, 255, 255, 0.3);
+            transform: translateY(-2px);
+        }
+
+        #skillsChart {
+            width: 100%;
+            height: 400px;
+        }
+
+        .projects-preview {
+            background: var(--background-color);
+        }
+
+        .project-cards {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 2rem;
+        }
+
+        .project-card {
+            background: var(--surface-color);
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+            transition: all 0.3s ease;
+        }
+
+        .project-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 30px rgba(0, 0, 0, 0.15);
+        }
+
+        .project-image {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+            transition: transform 0.3s ease;
+        }
+
+        .project-card:hover .project-image {
+            transform: scale(1.05);
+        }
+
+        .project-content {
+            padding: 1.5rem;
+        }
+
+        .project-title {
+            font-size: 1.3rem;
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+            color: var(--primary-color);
+        }
+
+        .project-description {
+            color: var(--text-secondary);
+            margin-bottom: 1rem;
+            line-height: 1.6;
+        }
+
+        .project-links {
+            display: flex;
+            gap: 1rem;
+        }
+
+        .project-links a {
+            color: var(--primary-color);
+            text-decoration: none;
+            font-weight: 500;
+            transition: color 0.3s ease;
+        }
+
+        .project-links a:hover {
+            color: var(--secondary-color);
+        }
+
+        /* 炫彩流光效果样式 */
+        .rainbow-text {
+            background: linear-gradient(45deg, #ff0000, #ff7f00, #ffff00, #00ff00, #0000ff, #4b0082, #9400d3);
+            background-size: 400% 400%;
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            animation: rainbow-animation 5s ease infinite;
+        }
+
+        .glowing-text {
+            position: relative;
+            display: inline-block;
+            font-weight: bold;
+            text-shadow: 0 0 10px rgba(255, 255, 255, 0.5);
+        }
+
+        .glowing-text::before {
+            content: attr(data-text);
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+            background: linear-gradient(45deg, #ff0000, #ff7f00, #ffff00, #00ff00, #0000ff, #4b0082, #9400d3);
+            background-size: 400% 400%;
+            filter: blur(10px);
+            opacity: 0.8;
+            animation: rainbow-animation 5s ease infinite;
+        }
+
+        @keyframes rainbow-animation {
+            0% {
+                background-position: 0% 50%;
+            }
+            50% {
+                background-position: 100% 50%;
+            }
+            100% {
+                background-position: 0% 50%;
+            }
+        }
+
+        .cta-section {
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            color: white;
+            text-align: center;
+            padding: 4rem 0;
+        }
+
+        .cta-title {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .cta-description {
+            font-size: 1.2rem;
+            margin-bottom: 2rem;
+            opacity: 0.9;
+        }
+
+        .cta-buttons {
+            display: flex;
+            justify-content: center;
+            gap: 1rem;
+            flex-wrap: wrap;
+        }
+
+        .btn-large {
+            background: rgba(255, 255, 255, 0.2);
+            border: 2px solid rgba(255, 255, 255, 0.3);
+            color: white;
+            text-transform: none;
+            font-weight: 500;
+            transition: all 0.3s ease;
+        }
+
+        .btn-large:hover {
+            background: rgba(255, 255, 255, 0.3);
+            border-color: rgba(255, 255, 255, 0.5);
+            transform: translateY(-2px);
+        }
+
+        .navbar {
+            background: var(--surface-color);
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            z-index: 1000;
+        }
+
+        .nav-wrapper {
+            display: flex;
+            justify-content: center;
+            padding: 0 2rem;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+        }
+
+        .nav-links a {
+            color: var(--text-primary);
+            text-decoration: none;
+            padding: 1rem 1.5rem;
+            transition: all 0.3s ease;
+            border-radius: 25px;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .nav-links a:hover {
+            background: var(--primary-color);
+            color: white;
+            transform: translateY(-2px);
+        }
+
+        .nav-links a.active {
+            background: var(--primary-color);
+            color: white;
+        }
+
+        .particles-container {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 1;
+        }
+
+        @media (max-width: 768px) {
+            .hero-title {
+                font-size: 2.5rem;
+            }
+
+            .hero-subtitle {
+                font-size: 1.2rem;
+            }
+
+            .skills-grid {
+                grid-template-columns: 1fr;
+                gap: 2rem;
+            }
+
+            .project-cards {
+                grid-template-columns: 1fr;
+            }
+
+            .nav-links {
+                gap: 1rem;
+            }
+
+            .nav-links a {
+                padding: 0.8rem 1rem;
+                font-size: 0.9rem;
+            }
+        }
+
+        .fade-in {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.8s ease;
+        }
+
+        .fade-in.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .typing-text {
+            border-right: 2px solid white;
+            animation: blink 1s infinite;
+        }
+
+        @keyframes blink {
+
+            0%,
+            50% {
+                border-color: white;
+            }
+
+            51%,
+            100% {
+                border-color: transparent;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <!-- Hero Section -->
+    <section class="hero-section">
+        <div class="hero-bg"></div>
+        <div class="particles-container" id="particles"></div>
+        <div class="hero-content">
+            <img src="./resources/1.jpg" alt="黄熙" class="avatar">
+            <h1 class="hero-title" id="heroTitle">黄熙</h1>
+            <p class="hero-subtitle" id="heroSubtitle">教育技术 × 数字媒体 × 智能硬件</p>
+            <div class="hero-links" id="heroLinks">
+                <a href="mailto:1037216064@qq.com">
+                    <i class="material-icons">email</i>
+                    Gmail
+                </a>
+                <a href="https://space.bilibili.com/1747725843?spm_id_from=333.1007.0.0" target="_blank">
+                    <i class="material-icons">smart_display</i>
+                    B站
+                </a>
+
+                </a>
+                <a href="https://github.com" target="_blank">
+                    <i class="material-icons">code</i>
+                    GitHub
+                </a>
+                <a href="tel:+8613620243682">
+                    <i class="material-icons">phone</i>
+                    +86 136-2024-3682
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section class="section">
+        <div class="container">
+            <h2 class="section-title fade-in">关于我</h2>
+            <div class="card fade-in">
+                <p class="about-text">"用技术讲故事，让教育更轻盈。"</p>
+                <div class="stats-grid">
+                    <div class="stat-item">
+                        <span class="stat-number">广州大学</span>
+                        <span class="stat-label">本科院校</span>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-number">华南师范大学</span>
+                        <span class="stat-label">研究生院校-研0</span>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-number">教育技术学</span>
+                        <span class="stat-label">本研专业</span>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-number">3.82</span>
+                        <span class="stat-label">GPA / 4.00</span>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-number">20%</span>
+                        <span class="stat-label">专业排名</span>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-number">CET-6</span>
+                        <span class="stat-label">513分</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Skills Section -->
+    <section class="section skills-section">
+        <div class="container">
+            <h2 class="section-title fade-in">专业技能</h2>
+            <div class="skills-grid">
+                <div class="fade-in">
+                    <div class="skill-category">
+                        <h4><i class="material-icons">videocam</i> 三维 & 动画</h4>
+                        <div class="skill-tags">
+                            <span class="skill-tag">Blender</span>
+                            <span class="skill-tag">UE5</span>
+                            <span class="skill-tag">DaVinci Resolve</span>
+                            <span class="skill-tag">3D-Print</span>
+                        </div>
+                    </div>
+
+                    <div class="skill-category">
+                        <h4><i class="material-icons">code</i> 编程开发</h4>
+                        <div class="skill-tags">
+                            <span class="skill-tag">Python</span>
+                            <span class="skill-tag">C++</span>
+                            <span class="skill-tag">JavaScript</span>
+                            <span class="skill-tag">Arduino</span>
+                        </div>
+                    </div>
+
+                    <div class="skill-category">
+                        <h4><i class="material-icons">palette</i> 设计工具</h4>
+                        <div class="skill-tags">
+                            <span class="skill-tag">Adobe Photoshop</span>
+                            <span class="skill-tag">剪映</span>
+                        </div>
+                    </div>
+
+                    <div class="aigc-skills">
+                        <h4><i class="material-icons">smart_toy</i> AIGC 技能</h4>
+                        <div class="aigc-tools">
+                            <span class="aigc-tool">Midjourney</span>
+                            <span class="aigc-tool">nano banana</span>
+                            <span class="aigc-tool">ComfyUI</span>
+                            <span class="aigc-tool">即梦AI</span>
+                            <span class="aigc-tool">海螺AI</span>
+                            <span class="aigc-tool">vidu</span>
+                            <span class="aigc-tool">Veo3</span>
+                            <span class="aigc-tool">minimax</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="fade-in">
+                    <div class="card">
+                        <h4 style="text-align: center; margin-bottom: 1rem; color: var(--primary-color);">技能雷达图</h4>
+                        <div id="skillsChart"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Projects Preview Section -->
+    <section class="section projects-preview">
+        <div class="container">
+            <h2 class="section-title fade-in">精选项目</h2>
+            <div class="project-cards">
+                <div class="project-card fade-in">
+                    <img src="./resources/project/no5.gif" alt="外包作品《NO.5 Garage》" class="project-image">
+                    <div class="project-content">
+                        <h3 class="project-title">外包作品《NO.5 Garage》</h3>
+                        <p class="project-description">Blender+UE制作赛车竞速短片，用于工作室游戏宣发，进入待选名单</p>
+                        <div class="project-links">
+                            <a href="portfolio.html" target="_blank">观看影片</a>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="project-card fade-in">
+                    <img src="./resources/project/yinqin.gif" alt="引擎之心赛车短片" class="project-image">
+                    <div class="project-content">
+                        <h3 class="project-title">国二作品《引擎之心》</h3>
+                        <p class="project-description">独立负责Blender建模→UE4实时渲染→达芬奇调色，国赛二等奖作品</p>
+                        <div class="project-links">
+                            <a href="portfolio.html" target="_blank">观看影片</a>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="project-card fade-in">
+                    <img src="./resources/project/jiqi.gif" alt="智能家居对话机器人" class="project-image">
+                    <div class="project-content">
+                        <h3 class="project-title">智能家居&对话机器人</h3>
+                        <p class="project-description">ESP32-S3+Arduino实现智能家居控制，UniApp跨平台控制界面</p>
+                        <div class="project-links">
+                            <a href="#" target="_blank">GitHub开源</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div style="text-align: center; margin-top: 3rem;">
+                <a href="portfolio.html" class="btn-large waves-effect waves-light rainbow-text" style="padding: 20px 50px !important; font-size: 1.3rem !important; border-radius: 8px !important; display: flex; align-items: center; justify-content: center;">
+                    <span class="glowing-text" data-text="查看完整作品集" style="margin-right: 8px;">查看完整作品集</span>
+                    <i class="material-icons">arrow_forward</i>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section class="cta-section">
+        <div class="container">
+            <h2 class="cta-title fade-in">让我们一起创造精彩</h2>
+            <p class="cta-description fade-in">对教育技术、数字媒体或智能硬件感兴趣？我很乐意与您交流</p>
+            <div class="cta-buttons fade-in">
+                <a href="contact.html" class="btn-large waves-effect waves-light">
+                    <i class="material-icons left">mail</i>
+                    联系我
+                </a>
+                <a href="portfolio.html" class="btn-large waves-effect waves-light">
+                    <i class="material-icons left">work</i>
+                    查看作品
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="nav-wrapper">
+            <div class="nav-links">
+                <a href="index.html" class="active">
+                    <i class="material-icons">home</i>
+                    首页
+                </a>
+                <a href="portfolio.html">
+                    <i class="material-icons">work</i>
+                    作品
+                </a>
+                <a href="contact.html">
+                    <i class="material-icons">mail</i>
+                    联系
+                </a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main JavaScript -->
+    <script src="main.js"></script>
+</body>
+<!-- 
+</html><img src="./resources/1.jpg" alt="黄熙" class="avatar"> -->

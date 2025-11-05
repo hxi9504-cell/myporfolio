@@ -1,0 +1,495 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>《祭·继》 - AIGC作品详情</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/animejs/3.2.1/anime.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@splidejs/splide@4.1.4/dist/js/splide.min.js"></script>
+    <link href="https://cdn.jsdelivr.net/npm/@splidejs/splide@4.1.4/dist/css/splide.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Source+Sans+Pro:wght@300;400;600&display=swap" rel="stylesheet">
+    <style>
+        * {
+            font-family: 'Inter', sans-serif;
+        }
+        body {
+            background-color: #0a0a0a;
+            color: #f8f8f8;
+            overflow-x: hidden;
+        }
+        .gradient-text {
+            background: linear-gradient(135deg, #6366f1 0%, #f59e0b 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        .nav-link {
+            position: relative;
+            transition: color 0.3s ease;
+        }
+        .nav-link:hover {
+            color: #6366f1;
+        }
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 2px;
+            bottom: -4px;
+            left: 0;
+            background: linear-gradient(135deg, #6366f1 0%, #f59e0b 100%);
+            transition: width 0.3s ease;
+        }
+        .nav-link:hover::after {
+            width: 100%;
+        }
+        .timeline-item {
+            opacity: 0;
+            transform: translateX(-50px);
+        }
+        .timeline-item.animate {
+            opacity: 1;
+            transform: translateX(0);
+            transition: all 0.6s ease;
+        }
+        .video-container {
+            position: relative;
+            padding-bottom: 56.25%;
+            height: 0;
+            overflow: hidden;
+            background: #000;
+            border-radius: 12px;
+        }
+        .video-placeholder {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: linear-gradient(135deg, #1a1a1a 0%, #2a2a2a 100%);
+            cursor: pointer;
+        }
+        .play-button {
+            width: 80px;
+            height: 80px;
+            background: rgba(99, 102, 241, 0.8);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.3s ease;
+        }
+        .play-button:hover {
+            background: rgba(99, 102, 241, 1);
+            transform: scale(1.1);
+        }
+        .process-gallery {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 1.5rem;
+        }
+        .process-image {
+            border-radius: 12px;
+            overflow: hidden;
+            transition: transform 0.3s ease;
+        }
+        .process-image:hover {
+            transform: scale(1.05);
+        }
+        .tech-badge {
+            display: inline-block;
+            padding: 0.5rem 1rem;
+            background: rgba(99, 102, 241, 0.1);
+            border: 1px solid rgba(99, 102, 241, 0.3);
+            border-radius: 9999px;
+            color: #6366f1;
+            font-size: 0.875rem;
+            font-weight: 500;
+            margin: 0.25rem;
+            transition: all 0.3s ease;
+        }
+        .tech-badge:hover {
+            background: rgba(99, 102, 241, 0.2);
+            transform: translateY(-2px);
+        }
+        .reveal {
+            opacity: 0;
+            transform: translateY(30px);
+        }
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+            transition: all 0.6s ease;
+        }
+    </style>
+</head>
+<body>
+    <!-- 导航栏 -->
+    <nav class="fixed top-0 w-full bg-black/80 backdrop-blur-md z-50 border-b border-gray-800">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-16">
+                <div class="flex items-center">
+                    <a href="portfolio.html" class="text-xl font-bold gradient-text">AIGC Designer</a>
+                </div>
+                <div class="hidden md:block">
+                    <div class="ml-10 flex items-baseline space-x-8">
+                        <a href="portfolio.html" class="nav-link text-gray-300 hover:text-white px-3 py-2 text-sm font-medium">首页</a>
+                        <a href="project.html" class="nav-link text-white px-3 py-2 text-sm font-medium border-b-2 border-indigo-500">作品详情</a>
+                        <a href="contact.html" class="nav-link text-gray-300 hover:text-white px-3 py-2 text-sm font-medium">关于我</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- 项目标题区域 -->
+    <section class="pt-24 pb-12 bg-gradient-to-b from-gray-900/50 to-transparent">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center reveal">
+                <h1 class="text-5xl lg:text-6xl font-bold text-white mb-6">《祭·继》</h1>
+                <p class="text-xl text-gray-300 max-w-3xl mx-auto">
+                    这是一个根植于我国北方萨满文化母题的AIGC视觉史诗，以AI为媒介，让风雪中的祭祀之舞、涅槃重生的神鸟、以及跨越时空的仪式法器，共同构筑了一个既震撼心灵又引人深思的传承寓言。
+                </p>
+                <div class="mt-8 flex flex-wrap justify-center gap-3">
+                    <span class="tech-badge">Midjourney/seedream</span>
+                    <span class="tech-badge">nano banana/photoshop</span>
+                    <span class="tech-badge">海螺AI/即梦AI/可灵AI</span>
+                    <span class="tech-badge">剪映/DaVinci</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 视频展示区域 -->
+    <section class="py-12">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="reveal">
+                <h2 class="text-3xl font-bold text-white mb-8 text-center">作品展示</h2>
+                <div class="video-container">
+                    <video id="projectVideo" class="w-full rounded-lg shadow-lg" controls poster="resources/project/祭·继.jpg" style="display:none;">
+                        <source src="resources/project/jiji.mp4" type="video/mp4">
+                        您的浏览器不支持视频播放。
+                    </video>
+                    <div class="video-placeholder" onclick="playVideo()" id="videoPlaceholder" style="background: linear-gradient(to bottom, rgba(0,0,0,0.3), rgba(0,0,0,0.7)), url('resources/project/祭·继.jpg'); background-size: cover, cover; background-position: center, center;">
+                        <div class="text-center h-full flex flex-col justify-center">
+                            <div class="play-button mx-auto mb-4">
+                                <svg class="w-8 h-8 text-white ml-1" fill="currentColor" viewBox="0 0 24 24">
+                                    <path d="M8 5v14l11-7z"/>
+                                </svg>
+                            </div>
+                            <p class="text-white text-lg drop-shadow-lg">点击播放作品视频</p>
+                            <p class="text-gray-200 text-sm mt-2 drop-shadow-lg">时长: 2分30秒</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 创作时间线 -->
+    <section class="py-20 bg-gray-900/30">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16 reveal">
+                <h2 class="text-4xl font-bold text-white mb-4">创作历程</h2>
+                <p class="text-xl text-gray-300">从概念到成品的完整创作过程</p>
+            </div>
+            
+            <div class="relative">
+                <!-- 时间线 -->
+                <div class="absolute left-1/2 transform -translate-x-1/2 w-1 bg-gradient-to-b from-indigo-500 to-purple-500 h-full"></div>
+                
+                <!-- 时间节点1 -->
+                <div class="timeline-item relative flex items-center justify-between mb-16">
+                    <div class="w-5/12 text-right pr-8">
+                        <div class="bg-gray-800/50 p-6 rounded-xl border border-gray-700">
+                            <h3 class="text-xl font-bold text-white mb-2">概念构思</h3>
+                            <p class="text-gray-300 mb-3">确定作品主题和视觉风格，收集参考素材，制定创作方向。</p>
+                            <span class="text-sm text-indigo-400">2025.03.15</span>
+                        </div>
+                    </div>
+                    <div class="absolute left-1/2 transform -translate-x-1/2 w-4 h-4 bg-indigo-500 rounded-full border-4 border-gray-900"></div>
+                    <div class="w-5/12"></div>
+                </div>
+
+                <!-- 时间节点2 -->
+                <div class="timeline-item relative flex items-center justify-between mb-16">
+                    <div class="w-5/12"></div>
+                    <div class="absolute left-1/2 transform -translate-x-1/2 w-4 h-4 bg-purple-500 rounded-full border-4 border-gray-900"></div>
+                    <div class="w-5/12 pl-8">
+                        <div class="bg-gray-800/50 p-6 rounded-xl border border-gray-700">
+                            <h3 class="text-xl font-bold text-white mb-2">AI生成</h3>
+                            <p class="text-gray-300 mb-3">使用Midjourney进行多轮批量生成，优化提示词，筛选最佳结果。</p>
+                            <span class="text-sm text-purple-400">2025.04.01</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 时间节点3 -->
+                <div class="timeline-item relative flex items-center justify-between mb-16">
+                    <div class="w-5/12 text-right pr-8">
+                        <div class="bg-gray-800/50 p-6 rounded-xl border border-gray-700">
+                            <h3 class="text-xl font-bold text-white mb-2">后期处理</h3>
+                            <p class="text-gray-300 mb-3">使用nano banana+Photoshop中进行细节调整，色彩校正，增强视觉效果。</p>
+                            <span class="text-sm text-indigo-400">2025.04.14</span>
+                        </div>
+                    </div>
+                    <div class="absolute left-1/2 transform -translate-x-1/2 w-4 h-4 bg-orange-500 rounded-full border-4 border-gray-900"></div>
+                    <div class="w-5/12"></div>
+                </div>
+
+                <!-- 时间节点4 -->
+                <div class="timeline-item relative flex items-center justify-between">
+                    <div class="w-5/12"></div>
+                    <div class="absolute left-1/2 transform -translate-x-1/2 w-4 h-4 bg-green-500 rounded-full border-4 border-gray-900"></div>
+                    <div class="w-5/12 pl-8">
+                        <div class="bg-gray-800/50 p-6 rounded-xl border border-gray-700">
+                            <h3 class="text-xl font-bold text-white mb-2">成品输出</h3>
+                            <p class="text-gray-300 mb-3">最终作品完成，制作展示视频，准备作品集材料。</p>
+                            <span class="text-sm text-green-400">2025.04.25</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 过程截图展示 -->
+    <section class="py-20">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16 reveal">
+                <h2 class="text-4xl font-bold text-white mb-4">制作过程</h2>
+                <p class="text-xl text-gray-300">详细的制作步骤和关键节点</p>
+            </div>
+            
+            <div class="process-gallery">
+                <div class="process-image reveal">
+                    <img src="resources/project/11.png" alt="分镜生成" class="w-full h-64 object-cover">
+                    <div class="p-4 bg-gray-800/50">
+                        <h3 class="text-lg font-semibold text-white mb-2">分镜生成</h3>
+                        <p class="text-gray-400 text-sm">使用Midjourney进行多轮生成，不断优化提示词以获得理想效果。</p>
+                    </div>
+                </div>
+                
+                <div class="process-image reveal">
+                    <img src="resources/project/22.png" alt="分镜管理" class="w-full h-64 object-cover">
+                    <div class="p-4 bg-gray-800/50">
+                        <h3 class="text-lg font-semibold text-white mb-2">分镜管理</h3>
+                        <p class="text-gray-400 text-sm">从概念到成品的完整工作流程，每个环节的详细说明。</p>
+                    </div>
+                </div>
+                
+                <div class="process-image reveal">
+                    <img src="resources/project/33.png" alt="后期处理" class="w-full h-64 object-cover">
+                    <div class="p-4 bg-gray-800/50">
+                        <h3 class="text-lg font-semibold text-white mb-2">后期处理</h3>
+                        <p class="text-gray-400 text-sm">经过精心调整和后期处理后的最终艺术作品。</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 技术细节 -->
+    <section class="py-20 bg-gray-900/30">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-12">
+                <!-- 使用的工具 -->
+                <div class="reveal">
+                    <h3 class="text-2xl font-bold text-white mb-6">使用工具</h3>
+                    <div class="space-y-4">
+                        <div class="flex items-center p-4 bg-gray-800/50 rounded-lg border border-gray-700">
+                            <div class="w-12 h-12 bg-indigo-600 rounded-lg flex items-center justify-center mr-4">
+                                <span class="text-white font-bold">MJ</span>
+                            </div>
+                            <div>
+                                <h4 class="text-white font-semibold">Midjourney</h4>
+                                <p class="text-gray-400 text-sm">主要生成工具，版本 7.0</p>
+                            </div>
+                        </div>
+                        
+                        <div class="flex items-center p-4 bg-gray-800/50 rounded-lg border border-gray-700">
+                            <div class="w-12 h-12 bg-blue-600 rounded-lg flex items-center justify-center mr-4">
+                                <span class="text-white font-bold">PS</span>
+                            </div>
+                            <div>
+                                <h4 class="text-white font-semibold">Photoshop</h4>
+                                <p class="text-gray-400 text-sm">后期处理和细节优化</p>
+                            </div>
+                        </div>
+                        
+                        <div class="flex items-center p-4 bg-gray-800/50 rounded-lg border border-gray-700">
+                            <div class="w-12 h-12 bg-purple-600 rounded-lg flex items-center justify-center mr-4">
+                                <span class="text-white font-bold">AE</span>
+                            </div>
+                            <div>
+                                <h4 class="text-white font-semibold">After Effects</h4>
+                                <p class="text-gray-400 text-sm">动画制作和视频编辑</p>
+                            </div>
+                        </div>
+
+                        <div class="flex items-center p-4 bg-gray-800/50 rounded-lg border border-gray-700">
+                            <div class="w-12 h-12 bg-yellow-600 rounded-lg flex items-center justify-center mr-4">
+                                <span class="text-white font-bold">NB</span>
+                            </div>
+                            <div>
+                                <h4 class="text-white font-semibold">Nano Banana</h4>
+                                <p class="text-gray-400 text-sm">细节调整和图像优化</p>
+                            </div>
+                        </div>
+
+                        <div class="flex items-center p-4 bg-gray-800/50 rounded-lg border border-gray-700">
+                            <div class="w-12 h-12 bg-green-600 rounded-lg flex items-center justify-center mr-4">
+                                <span class="text-white font-bold">HL</span>
+                            </div>
+                            <div>
+                                <h4 class="text-white font-semibold">Hailuo</h4>
+                                <p class="text-gray-400 text-sm">图像生成视频</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 技术参数 -->
+                <div class="reveal">
+                    <h3 class="text-2xl font-bold text-white mb-6">技术参数</h3>
+                    <div class="space-y-6">
+                        <div>
+                            <h4 class="text-lg font-semibold text-white mb-3">提示词策略</h4>
+                            <div class="bg-gray-800/50 p-4 rounded-lg border border-gray-700">
+                                <code class="text-sm text-gray-300">
+                                    "ecinematic low- angle shot of a young woman with a massive rustic antler headdress made of twigs and bark, wearing tattered tribal clothing with earthy textures, dirty skin, in a dark, dense forest with dappled light filtering through trees, hyperrealistic movie- like style, muted color palette of dark green and brown, highly detailed textures of worn fabric, twigs, and soil, atmospheric depth with soft bokeh, --ar 16:9 --v 7 --style raw --stylize 100  --sref https://images.gogpt.vip/aigf/m_origin/20251103/1756393/7mx6olbw1z2w852z.png"
+                                </code>
+                            </div>
+                        </div>
+                        
+                        <div>
+                            <h4 class="text-lg font-semibold text-white mb-3">生成参数</h4>
+                            <div class="grid grid-cols-2 gap-4">
+                                <div class="bg-gray-800/50 p-3 rounded-lg border border-gray-700">
+                                    <span class="text-gray-400 text-sm">分辨率</span>
+                                    <p class="text-white font-semibold">1920×1080</p>
+                                </div>
+                                <div class="bg-gray-800/50 p-3 rounded-lg border border-gray-700">
+                                    <span class="text-gray-400 text-sm">风格化</span>
+                                    <p class="text-white font-semibold">--stylize 100</p>
+                                </div>
+                                <div class="bg-gray-800/50 p-3 rounded-lg border border-gray-700">
+                                    <span class="text-gray-400 text-sm">质量</span>
+                                    <p class="text-white font-semibold">--quality 2</p>
+                                </div>
+                                <div class="bg-gray-800/50 p-3 rounded-lg border border-gray-700">
+                                    <span class="text-gray-400 text-sm">版本</span>
+                                    <p class="text-white font-semibold">--v 7.0</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 灵感来源 -->
+    <section class="py-20">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16 reveal">
+                <h2 class="text-4xl font-bold text-white mb-4">灵感来源</h2>
+                <p class="text-xl text-gray-300">创作背后的思考与启发</p>
+            </div>
+            
+            <div class="max-w-4xl mx-auto">
+                <div class="reveal bg-gray-900/50 p-8 rounded-2xl border border-gray-700">
+                    <div class="prose prose-invert max-w-none">
+                        <p class="text-gray-300 text-lg leading-relaxed mb-6">
+                            《祭·继》的灵感根植于我对我国东北地区古老的萨满文化与民族迁徙史诗的深深着迷。在探寻了鄂温克、鄂伦春等民族的信仰与史诗后，我试图通过AI工具构建一个既充满原始神秘主义色彩，又饱含牺牲与希望的人文世界。
+                        </p>
+                        <p class="text-gray-300 text-lg leading-relaxed mb-6">
+                            作品中女祭司的献祭之舞，象征着个体生命与族群命运最极致的连接与交换，而神鸟凤凰的降临，则是对这种崇高牺牲的回应，展现了生命在毁灭中涅槃重生的永恒力量。通过AI的生成能力，我得以将这种古老的神性叙事转化为可感知的视觉诗篇，这正是AIGC艺术最动人的魅力。。
+                        </p>
+                        <p class="text-gray-300 text-lg leading-relaxed">
+                            在创作过程中，我如同一位数字时代的萨满，与AI协同“通灵”。通过豆包解读文化密码，用Midjourney构筑视觉信仰，借即梦可灵让神圣降临。每一次提示词的调整与生成，都是一次对未知视觉的仪式召唤。这种协作不仅拓展了创作的边界，更让我以一种前所未有的方式，触摸到了那些存在于传说中、震撼人心的神圣瞬间。
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 导航按钮 -->
+    <section class="py-12 bg-gray-900/30">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center">
+                <a href="portfolio.html" class="inline-flex items-center px-6 py-3 border border-gray-600 text-base font-medium rounded-md text-gray-300 hover:text-white hover:border-gray-500 transition-all duration-300">
+                    <svg class="mr-2 w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"></path>
+                    </svg>
+                    返回作品集
+                </a>
+                
+                <a href="contact.html" class="inline-flex items-center px-6 py-3 border border-transparent text-base font-medium rounded-md text-white bg-gradient-to-r from-indigo-600 to-purple-600 hover:from-indigo-700 hover:to-purple-700 transition-all duration-300">
+                    关于我
+                    <svg class="ml-2 w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"></path>
+                    </svg>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- 页脚 -->
+    <footer class="bg-black border-t border-gray-800">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+            <div class="text-center">
+                <p class="text-gray-400 text-sm">© hxxi 保留所有权利。</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // 页面加载动画
+        document.addEventListener('DOMContentLoaded', function() {
+            // 滚动显示动画
+            const revealElements = document.querySelectorAll('.reveal');
+            const timelineItems = document.querySelectorAll('.timeline-item');
+            
+            const revealObserver = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('active');
+                    }
+                });
+            }, { threshold: 0.1 });
+            
+            revealElements.forEach(el => revealObserver.observe(el));
+            
+            // 时间线动画
+            const timelineObserver = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('animate');
+                    }
+                });
+            }, { threshold: 0.3 });
+            
+            timelineItems.forEach(item => timelineObserver.observe(item));
+        });
+        
+        // 视频播放功能
+        function playVideo() {
+            const video = document.getElementById('projectVideo');
+            const placeholder = document.getElementById('videoPlaceholder');
+
+            // 隐藏占位符
+            placeholder.style.display = 'none';
+
+            // 显示视频并播放
+            video.style.display = 'block';
+            video.play();
+        }
+    </script>
+</body>
+</html>
